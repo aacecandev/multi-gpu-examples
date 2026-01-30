@@ -1,0 +1,36 @@
+# docker-compose.yml - Basic GPU Sharing Demo (Python)
+# Multiple containers share the same GPU without isolation
+
+services:
+  worker1:
+    build: .
+    command: ["1", "5"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  worker2:
+    build: .
+    command: ["2", "5"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  worker3:
+    build: .
+    command: ["3", "5"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
